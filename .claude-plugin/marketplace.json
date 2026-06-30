@@ -1,0 +1,15 @@
+{
+  "name": "AA Customer Understanding",
+  "owner": {
+    "name": "Shivam Bhatnagar"
+  },
+  "description": "Holistic customer intelligence for Automation Anywhere designers. Research skills that pull insights from AA documentation, AA developer forum, and competitor forums (UiPath, Camunda).",
+  "plugins": [
+    {
+      "name": "aa-customer-understanding",
+      "source": "./plugins/aa-customer-understanding",
+      "description": "Customer research toolkit: feature insights, pain points, competitive gaps, documentation coverage, and competitor sentiment — all backed by live forum and docs data.",
+      "version": "1.0.0"
+    }
+  ]
+}
