@@ -1,0 +1,13 @@
+{
+  "name": "aa-customer-understanding",
+  "description": "Holistic customer intelligence for Automation Anywhere designers. Researches features across AA docs, AA forum, UiPath forum, and Camunda forum. Produces data-backed competitive matrices with pain points, engagement metrics, and designer implications.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shivam Bhatnagar",
+    "organization": "Automation Anywhere"
+  },
+  "homepage": "https://github.com/shivam93/AA-customer-understanding",
+  "repository": "https://github.com/shivam93/AA-customer-understanding",
+  "license": "MIT",
+  "keywords": ["research", "competitive-intelligence", "design", "automation", "customer-insights"]
+}

@@ -1,109 +1,41 @@
-# AA Customer Understanding Plugin
+# AA Customer Understanding — Claude Code Plugin Marketplace
 
-> **One plugin. Four data surfaces. Five research angles.**
+> **Paste this repo URL into Claude Code's plugin directory to install.**
 >
-> Holistic customer intelligence for Automation Anywhere designers.
+> `shivam93/AA-customer-understanding`
 
----
+## What's inside
 
-## What it does
+One plugin with five specialized research skills for Automation Anywhere designers:
 
-When a designer is working on a feature, this plugin pulls insights from:
+| Skill | Namespace | What it does |
+|-------|-----------|-------------|
+| Feature Insight | `/aa-customer-understanding:feature-insight` | Holistic: all sources, full competitive matrix |
+| Customer Pain Points | `/aa-customer-understanding:customer-pain-points` | Forum-focused: developer friction and complaints |
+| Competitive Gap | `/aa-customer-understanding:competitive-gap` | Head-to-head: AA vs UiPath vs Camunda |
+| Documentation Coverage | `/aa-customer-understanding:documentation-coverage` | Docs audit: what docs say vs what developers ask |
+| Competitor Sentiment | `/aa-customer-understanding:competitor-sentiment` | Radar: competitor developer complaints |
 
-| Source | Data | What it reveals |
-|--------|------|----------------|
-| **AA Documentation** | Official docs | What AA officially says about the feature |
-| **AA Developer Forum** | Developer discussions | Real pain points, mental models, friction areas |
-| **UiPath Forum** | Competitor discussions | How competitors handle it, what their devs complain about |
-| **Camunda Forum** | Competitor discussions | BPM/process automation competitor intelligence |
+## Data sources queried
 
-## Five Research Angles
+- **AA Documentation** (docs.automationanywhere.com) — Fluid Topics
+- **AA Developer Forum** (community.automationanywhere.com) — SearchUnify API
+- **UiPath Forum** (forum.uipath.com) — Discourse API
+- **Camunda Forum** (forum.camunda.io) — Discourse API
 
-| Skill | Command | What it answers |
-|-------|---------|-----------------|
-| **Feature Insight** | `--skill feature-insight` | "Tell me everything about this feature" |
-| **Customer Pain Points** | `--skill customer-pain-points` | "What are developers struggling with?" |
-| **Competitive Gap** | `--skill competitive-gap` | "How do we compare to UiPath and Camunda?" |
-| **Documentation Coverage** | `--skill documentation-coverage` | "Where are our docs falling short?" |
-| **Competitor Sentiment** | `--skill competitor-sentiment` | "What are competitor developers unhappy about?" |
+## Installation
 
-## Quick Start
+1. In Claude Code: `/plugin marketplace add shivam93/AA-customer-understanding`
+2. Then: `/plugin install aa-customer-understanding@AA Customer Understanding`
+3. Try: `/aa-customer-understanding:feature-insight API integration`
+
+## Manual testing
 
 ```bash
-# Install dependencies
+cd plugins/aa-customer-understanding/scripts
 pip install -r requirements.txt
-
-# Full research
 python3 cli.py "API integration"
-
-# Specific angle
-python3 cli.py "Error handling" --skill customer-pain-points
-
-# Save to file
-python3 cli.py "Document Automation" --output output/report.md
-
-# Explore
-python3 cli.py --list-skills
-python3 cli.py --list-sources
 ```
-
-## How it works
-
-```
-Designer's question
-        │
-        ▼
-   Skill selection (which research angle?)
-        │
-   ┌────┼────┬────────┐  ← Parallel queries
-   ▼    ▼    ▼        ▼
- AA    AA   UiPath  Camunda
- Docs  Forum Forum   Forum
-   │    │    │        │
-   └────┼────┴────────┘
-        ▼
-   Synthesizer → Matrix report
-   (pain points, competitive positioning, designer implications)
-```
-
-## Plugin Structure
-
-```
-AA-customer-understanding/
-├── plugin.json              ← Anthropic plugin manifest
-├── cli.py                   ← CLI entry point
-├── requirements.txt
-├── skills/                  ← Specialized research skills
-│   ├── feature-insight.md
-│   ├── customer-pain-points.md
-│   ├── competitive-gap-analysis.md
-│   ├── documentation-coverage.md
-│   └── competitor-sentiment.md
-└── src/
-    ├── coordinator.py       ← Multi-source orchestrator
-    ├── synthesizer.py        ← Report generator
-    └── sources/              ← Data source adapters
-        ├── base.py
-        ├── discourse.py      ← UiPath + Camunda
-        ├── aa_docs.py        ← AA documentation
-        ├── aa_forum.py       ← AA developer forum
-        └── __init__.py
-```
-
-## Adding a Source
-
-1. Create adapter in `src/sources/` (extend `BaseAdapter`)
-2. Register in `src/sources/__init__.py`
-3. Add metadata to `plugin.json` → `source_config`
-4. Done — tools and synthesizer pick it up automatically
-
-## Rate Limits
-
-This plugin is read-only research on public forums and documentation. It respects:
-- 1.0–2.5 second delay between requests
-- Maximum 4 parallel requests
-- Guest-accessible content only
-- robots.txt compliance
 
 ## Credits
 
